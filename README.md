@@ -5,6 +5,7 @@ Notebooks, scripts and demos for [TysirAI](https://github.com/tysirai/tysirai). 
 | Folder | What it shows |
 |---|---|
 | [`getting-started/`](getting-started/) | Build a model from a graph file, run it, save and reload it; load a published model from the Hub |
+| [`str/`](str/) | Scene text recognition in the browser: export `tysirai/CRNN-STR@v1` to ONNX and check the JavaScript of the demo Space against the Python steps |
 
 More topics (STR, age, face, chest X-ray, histopathology, medical VQA) are added one at a time.
 

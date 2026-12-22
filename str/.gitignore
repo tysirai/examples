@@ -1,0 +1,7 @@
+# written by browser-demo.ipynb
+crnn-onnx/
+space/model.onnx
+run.js
+cases.json
+word.json
+scores.json
