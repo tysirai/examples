@@ -1,3 +1,5 @@
+<img alt="TysirAI logo" src="https://raw.githubusercontent.com/tysirai/.github/main/profile/logo.svg" width="72">
+
 # TysirAI examples
 
 Notebooks, scripts and demos for [TysirAI](https://github.com/tysirai/tysirai). Each folder is one topic and runs against a pinned release of `tysirai` from PyPI, using the public API only.
