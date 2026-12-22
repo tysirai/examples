@@ -1,0 +1,23 @@
+# TysirAI examples
+
+Notebooks, scripts and demos for [TysirAI](https://github.com/tysirai/tysirai). Each folder is one topic and runs against a pinned release of `tysirai` from PyPI, using the public API only.
+
+| Folder | What it shows |
+|---|---|
+| [`getting-started/`](getting-started/) | Build a model from a graph file, run it, save and reload it; load a published model from the Hub |
+
+More topics (STR, age, face, chest X-ray, histopathology, medical VQA) are added one at a time.
+
+## Run
+
+Open a notebook in Jupyter or Colab and run its first cell, which installs the pinned release. Every notebook runs on a CPU.
+
+## Rules
+
+1. One folder per topic, with a `README.md` and one or two notebooks or scripts.
+2. The first cell installs `tysirai==<version>`. The release pull request of the framework moves every pin to the new version.
+3. Notebooks are committed without outputs (`nbstripout` in pre-commit). Demo videos, logs and large outputs go to [huggingface.co/tysirai](https://huggingface.co/tysirai) and are linked from the README of the folder.
+4. No images or records of a dataset in this repository. Inputs are synthetic or come from public samples with a license that allows it, named in the README of the folder.
+5. CI runs every notebook on a CPU for each pull request and every week, so an example broken by a new release is found.
+
+Contributions follow the [organization guide](https://github.com/tysirai/.github/blob/main/CONTRIBUTING.md). Code is released under the Apache License 2.0.
