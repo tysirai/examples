@@ -8,8 +8,9 @@ Notebooks, scripts and demos for [TysirAI](https://github.com/tysirai/tysirai). 
 |---|---|
 | [`getting-started/`](getting-started/) | Build a model from a graph file, run it, save and reload it; load a published model from the Hub |
 | [`str/`](str/) | Read rendered words with five published STR models under four degradations, and the commands of the real benchmark; scene text recognition in the browser: export `tysirai/CRNN-STR@v1` to ONNX and check the JavaScript of the demo Space against the Python steps |
+| [`age/`](age/) | Build a face and age stack from published components with `tysirai.build`; swap its detector and its age model |
 
-More topics (age, face, chest X-ray, histopathology, medical VQA) are added one at a time.
+More topics (face, chest X-ray, histopathology, medical VQA) are added one at a time.
 
 ## Run
 
