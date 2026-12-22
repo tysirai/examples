@@ -11,28 +11,43 @@
     return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
   }
 
+  const MAX_PIXELS = 4096 * 4096;  // larger images are refused before they are drawn
+  const input = document.getElementById("file");
   let session;
   try {
     ort.env.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";
     const url = new URLSearchParams(location.search).get("model") || cfg.modelUrl;
-    const response = await fetch(url);
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 120000);
+    const response = await fetch(url, { signal: controller.signal });
     if (!response.ok) throw new Error(`the model file answered ${response.status}`);
-    const bytes = await response.arrayBuffer();
+    const bytes = await response.arrayBuffer();  // the 2 minutes cover the whole download
+    clearTimeout(timer);
     if ((await sha256(bytes)) !== cfg.modelSha256) throw new Error("the model file has another SHA-256");
     session = await ort.InferenceSession.create(bytes, { executionProviders: ["wasm"] });
     say(`Model ready (${cfg.model}). Choose an image.`);
+    input.disabled = false;  // no image can be chosen before the model is ready
   } catch (error) {
-    say(`The model could not be loaded: ${error.message}`);
+    const reason = error.name === "AbortError" ? "no answer in 2 minutes" : error.message;
+    say(`The model could not be loaded: ${reason}. Reload the page to try again.`);
     return;
   }
 
-  document.getElementById("file").addEventListener("change", async (event) => {
+  let latest = 0;  // the newest image: an older one that finishes later is not shown
+  let previewUrl = null;
+  input.addEventListener("change", async (event) => {
     const file = event.target.files[0];
     if (!file) return;
+    const mine = ++latest;
     result.textContent = "";
+    let bitmap;
     try {
-      const bitmap = await createImageBitmap(file, { colorSpaceConversion: "none" });
-      document.getElementById("preview").src = URL.createObjectURL(file);
+      bitmap = await createImageBitmap(file, { colorSpaceConversion: "none" });
+      if (mine !== latest) return;
+      if (bitmap.width * bitmap.height > MAX_PIXELS) throw new Error("it has more than 4096 x 4096 pixels");
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      previewUrl = URL.createObjectURL(file);
+      document.getElementById("preview").src = previewUrl;
       const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
       const context = canvas.getContext("2d");
       context.fillStyle = "#fff"; // a transparent pixel reads as white
@@ -48,14 +63,17 @@
       });
       shown.putImageData(view, 0, 0);
       const start = performance.now();
-      const input = new ort.Tensor("float32", pixels, [1, 1, cfg.height, cfg.width]);
-      const output = await session.run({ [session.inputNames[0]]: input });
+      const tensor = new ort.Tensor("float32", pixels, [1, 1, cfg.height, cfg.width]);
+      const output = await session.run({ [session.inputNames[0]]: tensor });
+      if (mine !== latest) return;
       const scores = output[session.outputNames[0]];
       const [, steps, classes] = scores.dims;
       result.textContent = Recognize.decode(scores.data, steps, classes, cfg.characters) || "(nothing read)";
       say(`Read in ${Math.round(performance.now() - start)} ms.`);
     } catch (error) {
-      say(`This image could not be read: ${error.message}`);
+      if (mine === latest) say(`This image could not be read: ${error.message}`);
+    } finally {
+      bitmap?.close();
     }
   });
 })();
