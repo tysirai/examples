@@ -11,8 +11,9 @@ Notebooks, scripts and demos for [TysirAI](https://github.com/tysirai/tysirai). 
 | [`age/`](age/) | Build a face and age stack from published components with `tysirai.build`; swap its detector and its age model |
 | [`face/`](face/) | Four published face detectors on one face at five sizes and five rotations: faces found, boxes, CPU time; the commands of WIDER FACE |
 | [`cxr/`](cxr/) | Rebuild three TorchXRayVision models from their original files, then compare four chest X-ray classifiers on one public radiograph; the commands of the NIH ChestX-ray14 test set |
+| [`histo/`](histo/) | Three published tissue classifiers on patches of colon tissue, and what a stain shift does to them; the commands of the NCT-CRC-HE test set |
 
-More topics (histopathology, medical VQA) are added one at a time.
+More topics (medical VQA) are added one at a time.
 
 ## Run
 
