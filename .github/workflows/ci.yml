@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 5 * * 1"  # every Monday: catches examples broken by a new release
+  workflow_dispatch:
+
+jobs:
+  notebooks:
+    name: Notebooks (CPU)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Run every notebook
+        run: |
+          uv venv --python 3.13
+          # CPU torch first, so the pinned tysirai in each notebook finds it installed
+          uv pip install --torch-backend cpu torch torchvision pytest nbmake ipykernel pip
+          uv run pytest --nbmake --nbmake-timeout=900 $(git ls-files '*.ipynb')
+
+  pre-commit:
+    name: Pre-commit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: pre-commit/action@v3.0.1
+
+  dco:
+    name: Sign-off (DCO)
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Every commit has a Signed-off-by line
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          commits=$(git rev-list "$BASE..$HEAD")
+          [ -n "$commits" ] || { echo "::error::no commits in $BASE..$HEAD"; exit 1; }
+          missing=0
+          for c in $commits; do
+            signers=$(git log -1 --format='%(trailers:key=Signed-off-by,valueonly,separator=%x0A)' "$c")
+            if ! grep -Eq '^[^<>[:space:]][^<>]* <[^<>@[:space:]]+@[^<>@[:space:]]+>$' <<< "$signers"; then
+              echo "::error::$c has no Signed-off-by line (git commit -s)"
+              missing=1
+            fi
+          done
+          exit $missing
