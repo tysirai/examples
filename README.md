@@ -22,7 +22,7 @@ Open a notebook in Jupyter or Colab and run its first cell, which installs the p
 
 1. One folder per topic, with a `README.md` and one or two notebooks or scripts.
 2. The first cell installs `tysirai==<version>`. After each release on PyPI, a pull request moves every pin to it (step 5 of [Releasing](https://github.com/tysirai/tysirai/blob/main/CONTRIBUTING.md#releasing)).
-3. Notebooks are committed without outputs (`nbstripout` in pre-commit). Demo videos, logs and large outputs go to [huggingface.co/tysirai](https://huggingface.co/tysirai) and are linked from the README of the folder.
+3. Notebooks are committed without outputs (`nbstripout` in pre-commit). Demo videos and their logs go in `demo/` of the folder of their topic and are linked from its README. A file over 50 MB (GitHub warns at 50 MB and refuses 100 MB) is attached to a release of this repository instead, and linked the same way.
 4. No images or records of a dataset in this repository. Inputs are synthetic or come from public samples with a license that allows it, named in the README of the folder.
 5. CI runs every notebook on a CPU for each pull request and every week, so an example broken by a new release is found.
 
