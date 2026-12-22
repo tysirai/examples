@@ -1,5 +1,17 @@
 # Scene text recognition
 
+Two notebooks: five published models on rendered words, and one model in the browser.
+
+## Five models on rendered words
+
+[`str.ipynb`](str.ipynb) reads rendered words with five published STR models (CRNN, TPS-ResNet-BiLSTM-Attn, ASTER, ABINet, PARSeq), clean and under four degradations (blur, rotation, low contrast, noise), and counts the words each model reads correctly. It ends with the commands that evaluate the same models on the real benchmark; the results are on the [Scene Text Recognition Leaderboard](https://huggingface.co/spaces/tysirai/STR-Leaderboard).
+
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/tysirai/examples/blob/main/str/str.ipynb)
+
+Inputs are words drawn at run time with the font bundled with Pillow; no dataset image is used or stored. Runs on a CPU; the first run downloads the five models.
+
+## In the browser
+
 [`browser-demo.ipynb`](browser-demo.ipynb) makes and checks what the [STR demo Space](space/) needs: the ONNX file of `tysirai/CRNN-STR@v1`, and `space/recognize.js`, the JavaScript version of the steps that the graph runs in Python before and after the network.
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/tysirai/examples/blob/main/str/browser-demo.ipynb)
