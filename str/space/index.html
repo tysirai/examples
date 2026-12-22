@@ -4,17 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Scene Text Recognition Demo</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
   <style>
     body { font-family: system-ui, sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
     #preview { max-width: 100%; max-height: 12rem; display: block; margin: 1rem 0; }
     #result { font-size: 2rem; font-family: ui-monospace, monospace; min-height: 2.5rem; }
+    h1 img { vertical-align: middle; margin-right: 6px; }
     #status { color: #555; }
     canvas { image-rendering: pixelated; width: 300px; height: 96px; border: 1px solid #ccc; }
   </style>
 </head>
 <body>
 <main>
-  <h1>Scene Text Recognition Demo</h1>
+  <h1><img src="logo.svg" alt="TysirAI" width="32" height="32"> Scene Text Recognition Demo</h1>
   <p>
     Reads the word in a cropped image with <code>tysirai/CRNN-STR@v1</code>, run in your browser
     with <a href="https://onnxruntime.ai/" target="_blank" rel="noopener">ONNX Runtime Web</a>.
