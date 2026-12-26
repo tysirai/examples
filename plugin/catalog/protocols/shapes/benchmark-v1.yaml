@@ -8,7 +8,7 @@ inputs:
 target: shape
 prediction: cls:probs
 preprocessing: none
-metrics: [accuracy, balanced_accuracy, top2_accuracy, ece]
+metrics: [accuracy, balanced_accuracy, top2_accuracy]
 primary: accuracy
 multiclass:
   classes: [circle, square, triangle]
