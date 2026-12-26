@@ -13,6 +13,7 @@ Notebooks, scripts and demos for [TysirAI](https://github.com/tysirai/tysirai). 
 | [`cxr/`](cxr/) | Rebuild three TorchXRayVision models from their original files, then compare four chest X-ray classifiers on one public radiograph; the commands of the NIH ChestX-ray14 test set |
 | [`histo/`](histo/) | Three published tissue classifiers on patches of colon tissue, and what a stain shift does to them; the commands of the NCT-CRC-HE test set |
 | [`medvqa/`](medvqa/) | Ask a published vision-language model questions about a public chest radiograph on a CPU; the commands of VQA-RAD and SLAKE |
+| [`plugin/`](plugin/) | A template plugin package: your own node, task, label reader, metric, dataset card and protocol; training with your own loss in a PyTorch loop, then `tysirai evaluate` |
 
 ## Run
 

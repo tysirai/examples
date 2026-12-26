@@ -34,6 +34,23 @@ jobs:
           uv pip install --torch-backend cpu torch torchvision pytest nbmake ipykernel pip
           uv run pytest --nbmake --nbmake-timeout=900 $(git ls-files '*.ipynb')
 
+  plugin-main:
+    name: Plugin template (CPU, tysirai main)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e  # v6
+      - name: Drop the pin, so the notebook keeps the tysirai of the main branch
+        run: sed -i -E 's/(tysirai(\[[a-z,]+\])?)==[0-9][0-9.]*/\1/g' plugin/plugin.ipynb
+      - name: Run the plugin notebook on the main branch of tysirai
+        run: |
+          uv venv --python 3.13
+          uv pip install --torch-backend cpu torch torchvision pytest nbmake ipykernel pip
+          uv pip install "tysirai[vision,data] @ git+https://github.com/tysirai/tysirai@main"
+          uv run pytest --nbmake --nbmake-timeout=900 plugin/plugin.ipynb
+
   pre-commit:
     name: Pre-commit
     runs-on: ubuntu-latest
