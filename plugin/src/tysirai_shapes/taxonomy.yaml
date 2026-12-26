@@ -1,0 +1,8 @@
+# Taxonomy of the template: the task of its graphs and the role of its node.
+schema: taxonomy/1
+version: 1
+tasks:
+  toy/shapes:
+    roles:
+      backbone: [cnn]
+methods: []

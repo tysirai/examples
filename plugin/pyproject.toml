@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tysirai-shapes"
+version = "0.1.0"
+description = "Template of a TysirAI plugin: one node, one metric, one taxonomy, one dataset card and one protocol"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+dependencies = ["tysirai[vision,data]>=0.1.7"]
+
+# what TysirAI finds in this package once it is installed
+[project.entry-points."tysirai.nodes"]
+shapes = "tysirai_shapes"            # imports the nodes, the taxonomy and the label reader
+
+[project.entry-points."tysirai.metrics"]
+shapes = "tysirai_shapes.metrics"    # the folder of the metric cards
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tysirai_shapes"]

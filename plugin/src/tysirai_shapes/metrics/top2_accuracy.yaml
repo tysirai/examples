@@ -1,0 +1,15 @@
+metric: metric/1
+name: top2_accuracy
+title: Top-2 accuracy
+definition: Share of the samples whose label is one of the two most probable classes.
+families:
+- multiclass
+direction: higher
+unit: share
+range:
+- 0
+- 1
+aggregate: mean
+missing: wrong
+built_on: the standard library
+scorer: tysirai_shapes.metrics:top2

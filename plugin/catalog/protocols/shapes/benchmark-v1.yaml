@@ -1,0 +1,22 @@
+protocol: protocol/2
+name: shapes/benchmark
+version: v1
+title: Shapes benchmark of the template
+task: toy/shapes
+inputs:
+  images: image
+target: shape
+prediction: cls:probs
+preprocessing: none
+metrics: [accuracy, balanced_accuracy, top2_accuracy, ece]
+primary: accuracy
+multiclass:
+  classes: [circle, square, triangle]
+groups:
+  all:
+    title: All
+datasets:
+- name: Shapes
+  dataset: you/Shapes@v1
+  split: test
+  group: all
