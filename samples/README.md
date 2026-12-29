@@ -1,11 +1,12 @@
-# Example images
+# Sample inputs
 
-The images that the model pages on [Hugging Face](https://huggingface.co/tysirai) use in their examples. The pages read them at a fixed tag of this repository (`images-v1`), so a changed set gets a new tag.
+The inputs that the model pages on [Hugging Face](https://huggingface.co/tysirai) use in their examples, one folder per topic. They are images today; a sample of another modality, such as audio, video or a point cloud, is added with the first published model that reads it. The pages read the files at a fixed tag of this repository (`samples-v1`), so a changed set gets a new tag.
 
-1. Only images in the public domain, under CC0 or under CC BY, with the license read on the source page of each file (checked on 2026-12-29).
-2. Never an image of a dataset that a card or a protocol of TysirAI names. These images are for showing how a model is called, they say nothing about its quality.
+1. Only files in the public domain, under CC0 or under CC BY, with the license read on the source page of each file (checked on 2026-12-29).
+2. Never a sample of a dataset that a card or a protocol of TysirAI names. These files are for showing how a model is called, they say nothing about its quality.
 3. The medical images are examples for software. No output on them is a diagnosis.
-4. The Apache License of this repository covers its code, not these images: each one keeps the license below. The use of an image does not mean that its author, NASA or any other agency endorses TysirAI.
+4. The Apache License of this repository covers its code, not these files: each one keeps the license below. The use of a file does not mean that its author, NASA or any other agency endorses TysirAI.
+5. A voice identifies a person: a recording is added only when the speaker agreed to its publication.
 
 | File | What it shows | Source page | Author | License | Changes |
 |---|---|---|---|---|---|
