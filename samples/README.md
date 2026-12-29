@@ -1,6 +1,6 @@
 # Sample inputs
 
-The inputs that the model pages on [Hugging Face](https://huggingface.co/tysirai) use in their examples, one folder per topic. They are images today; a sample of another modality, such as audio, video or a point cloud, is added with the first published model that reads it. The pages read the files at a fixed tag of this repository (`samples-v1`), so a changed set gets a new tag.
+The inputs that the model pages on [Hugging Face](https://huggingface.co/tysirai) use in their examples, one folder per topic. They are images today; a sample of another modality, such as audio, video or a point cloud, is added with the first published model that reads it. The pages read the files at a fixed tag of this repository (`samples-v1`, or `samples-v2` for a file added later), so a changed set gets a new tag.
 
 1. Only files in the public domain, under CC0 or under CC BY, with the license read on the source page of each file (checked on 2026-12-29).
 2. Never a sample of a dataset that a card or a protocol of TysirAI names. These files are for showing how a model is called, they say nothing about its quality.
@@ -21,6 +21,7 @@ The inputs that the model pages on [Hugging Face](https://huggingface.co/tysirai
 | [`brain/meningioma.jpg`](brain/meningioma.jpg) | Axial MRI slice with a sphenoid wing meningioma | [Keilbeinflugelmeningeom.jpg](https://commons.wikimedia.org/wiki/File:Keilbeinflugelmeningeom.jpg) | Xunai | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | none |
 | [`brain/glioblastoma.jpg`](brain/glioblastoma.jpg) | Axial MRI slice with a glioblastoma and its ring of contrast enhancement | [AFIP-00405558-Glioblastoma-Radiology.jpg](https://commons.wikimedia.org/wiki/File:AFIP-00405558-Glioblastoma-Radiology.jpg) | Armed Forces Institute of Pathology | public domain (US government work) | none |
 | [`cifar/cat.jpg`](cifar/cat.jpg) | A cat | [Cat in Piran, Slovenia, 20240504 1600 8594.jpg](https://commons.wikimedia.org/wiki/File:Cat_in_Piran,_Slovenia,_20240504_1600_8594.jpg) | Jakub Hałun | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | cropped to (1500, 0, 4947, 3447), resized to 512 x 512 |
+| [`cifar/leopard.jpg`](cifar/leopard.jpg) | An African leopard | [African leopard, Panthera pardus pardus, near Lake Panic, Kruger National Park, South Africa (19448654130).jpg](https://commons.wikimedia.org/wiki/File:African_leopard,_Panthera_pardus_pardus,_near_Lake_Panic,_Kruger_National_Park,_South_Africa_%2819448654130%29.jpg) | Derek Keats | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | cropped to (960, 0, 4129, 3169), resized to 512 x 512 |
 
 Every file was saved again without the metadata of the original. The crop boxes are (left, upper, right, lower) in pixels of the original, after its EXIF rotation.
 
@@ -41,3 +42,4 @@ SHA-256 of each file here and of the original it was made from:
 | `brain/meningioma.jpg` | `b46a654de47e59c79b3bf3b9440de1d323e19700c694e6531bb5214a23f3d14a` | `a2763043f5c6c66ee4e6883bdf1d32f1eaeb80aac44e87de0ee13a31527ee009` |
 | `brain/glioblastoma.jpg` | `149b332d3fa746fb7ac8c91f6bef13ff3cceea279216194c60a648129d4c9de7` | `b0e7ae59ebed84825a132ba2aa95bd0bab998357a62ccc8a5314e4fdb3a4e56d` |
 | `cifar/cat.jpg` | `ba492b86ebdf5e98075f29eb41f68962a181198055879ecce1cfad48c28781c7` | `946817010a402565afc0b76ccef81e05f95ffb5fc5bb41df581d5dc06ef75a8a` |
+| `cifar/leopard.jpg` | `7fb159019f85516ea3d7e360faf3f514b1146f7a8803d2e5b97025afd38644b8` | `c536615199d791862232c6e6166828297bebebe6818cf25923879609d3c2a99b` |
