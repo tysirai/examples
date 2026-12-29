@@ -13,7 +13,7 @@ Notebooks, scripts and demos for [TysirAI](https://github.com/tysirai/tysirai). 
 | [`cxr/`](cxr/) | Rebuild three TorchXRayVision models from their original files, then compare four chest X-ray classifiers on one public radiograph; the commands of the NIH ChestX-ray14 test set |
 | [`histo/`](histo/) | Three published tissue classifiers on patches of colon tissue, and what a stain shift does to them; the commands of the NCT-CRC-HE test set |
 | [`medvqa/`](medvqa/) | Ask a published vision-language model questions about a public chest radiograph on a CPU; the commands of VQA-RAD and SLAKE |
-| [`images/`](images/) | The example images of the model pages on Hugging Face, with the source, author, license and SHA-256 of each file |
+| [`samples/`](samples/) | The sample inputs of the model pages on Hugging Face, with the source, author, license and SHA-256 of each file |
 | [`plugin/`](plugin/) | A template plugin package: your own node, task, label reader, metric, dataset card and protocol; training with your own loss in a PyTorch loop, then `tysirai evaluate` |
 
 ## Run
@@ -25,7 +25,7 @@ Open a notebook in Jupyter or Colab and run its first cell, which installs the p
 1. One folder per topic, with a `README.md` and one or two notebooks or scripts.
 2. The first cell installs `tysirai==<version>`. After each release on PyPI, a pull request moves every pin to it (step 5 of [Releasing](https://github.com/tysirai/tysirai/blob/main/CONTRIBUTING.md#releasing)).
 3. Notebooks are committed without outputs (`nbstripout` in pre-commit). Demo videos and their logs go in `demo/` of the folder of their topic and are linked from its README. A file over 50 MB (GitHub warns at 50 MB and refuses 100 MB) is attached to a release of this repository instead, and linked the same way. A release asset must be under 2 GiB: a longer video is cut into parts or encoded smaller.
-4. No images or records of a dataset in this repository. Inputs are synthetic or come from public samples with a license that allows it, named in the README of the folder. The images in `images/` are in the public domain, CC0 or CC BY; each one keeps the license named there.
+4. No images or records of a dataset in this repository. Inputs are synthetic or come from public samples with a license that allows it, named in the README of the folder. The files in `samples/` are in the public domain, CC0 or CC BY; each one keeps the license named there.
 5. CI runs every notebook on a CPU for each pull request and every week, so an example broken by a new release is found.
 
 Contributions follow the [organization guide](https://github.com/tysirai/.github/blob/main/CONTRIBUTING.md). Code is released under the Apache License 2.0.
