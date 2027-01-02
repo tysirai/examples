@@ -17,10 +17,10 @@ models:
 
 # Scene Text Recognition Demo
 
-Reads the word in a cropped image with `tysirai/CRNN-STR@v1`, in the browser, with ONNX
+Reads the word in a cropped image with `tysirai/CRNN-STR@v2`, in the browser, with ONNX
 Runtime Web. The image is not uploaded.
 
-1. The network is the ONNX export of the model (`tysirai export tysirai/CRNN-STR@v1`),
+1. The network is the ONNX export of the model (`tysirai export tysirai/CRNN-STR@v2`),
    checked on the fidelity set of the model, and checked against its SHA-256 by the page.
 2. The steps before and after the network are those of the model graph, written again in
    `recognize.js`: torchvision's float to 8-bit conversion, Pillow's gray conversion and its

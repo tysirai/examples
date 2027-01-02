@@ -1,4 +1,4 @@
-// Text recognition in the browser with the ONNX export of tysirai/CRNN-STR@v1 (#423, piece 4).
+// Text recognition in the browser with the ONNX export of tysirai/CRNN-STR@v2 (#423, piece 4).
 // The steps outside the network are those of the model graph, written again here:
 // 1. `str.ImageProcessor@1`: the image as float32 / 255 back to 8 bits (truncated, as
 //    torchvision's to_pil_image), Pillow's RGB to L, Pillow's bilinear resize to 100 x 32
