@@ -12,7 +12,7 @@ Inputs are words drawn at run time with the font bundled with Pillow; no dataset
 
 ## In the browser
 
-[`browser-demo.ipynb`](browser-demo.ipynb) makes and checks what the [STR demo Space](space/) needs: the ONNX file of `tysirai/CRNN-STR@v1`, and `space/recognize.js`, the JavaScript version of the steps that the graph runs in Python before and after the network.
+[`browser-demo.ipynb`](browser-demo.ipynb) makes and checks what the [STR demo Space](space/) needs: the ONNX file of `tysirai/CRNN-STR@v2`, and `space/recognize.js`, the JavaScript version of the steps that the graph runs in Python before and after the network.
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/tysirai/examples/blob/main/str/browser-demo.ipynb)
 
@@ -20,4 +20,4 @@ Inputs are words drawn at run time with the font bundled with Pillow; no dataset
 2. `recognize.js` gives the network input of Python value for value, on random images of seven sizes: torchvision's float to 8-bit conversion, Pillow's gray conversion and its bilinear resize (with the pass order of Pillow 13). Greedy CTC decoding follows the network.
 3. A word drawn on a synthetic image is read the same way by the model in Python and by the chain of the page.
 
-The `space/` folder is the static Space [tysirai/STR-Demo](https://huggingface.co/spaces/tysirai/STR-Demo), with the model file of [tysirai/CRNN-STR-ONNX](https://huggingface.co/tysirai/CRNN-STR-ONNX): `index.html`, `app.js` (loads ONNX Runtime Web 1.31.1 from jsDelivr, pinned by its hash), `recognize.js` and `config.js`. The image chosen in the page is not uploaded. No dataset is used; the inputs are random or synthetic. Runs on a CPU in about a minute and needs Node.js, as on Colab.
+The `space/` folder is the static Space [tysirai/STR-Demo](https://huggingface.co/spaces/tysirai/STR-Demo), with the model file of [tysirai/CRNN-STR](https://huggingface.co/tysirai/CRNN-STR) (`backends/onnx/model.onnx`, version 2): `index.html`, `app.js` (loads ONNX Runtime Web 1.31.1 from jsDelivr, pinned by its hash), `recognize.js` and `config.js`. The image chosen in the page is not uploaded. No dataset is used; the inputs are random or synthetic. Runs on a CPU in about a minute and needs Node.js, as on Colab.
